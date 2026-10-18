@@ -10,10 +10,13 @@ package com.mycompany.sistemsalonbarbershop;
  */
 public class Pelanggan extends Orang {
     private String noTelepon;
+    
+    private final KartuMember kartu;
 
     public Pelanggan(String nama, String noTelepon) {
         super(nama);
         this.noTelepon = noTelepon;
+        this.kartu = new KartuMember(noTelepon); 
     }
 
     public String getNoTelepon() {
@@ -27,5 +30,9 @@ public class Pelanggan extends Orang {
     @Override
     public String getPeran() {
         return "Pelanggan";
+    }
+
+    public void tampilkanKartuMember() {
+        kartu.tampilkanKartu();
     }
 }

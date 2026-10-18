@@ -16,26 +16,34 @@ public class Manajer extends Orang implements Pekerja, PemberiDiskon {
         this.cabang = cabang;
     }
 
+    @Override
     public String getPeran() {
         return "Manajer cabang " + cabang;
     }
 
+    @Override
     public void lakukanTugas() {
         System.out.println(nama + " mengawasi operasional cabang " + cabang + ".");
     }
 
+    @Override
     public void tampilkanJadwal() {
         System.out.println("Jadwal " + nama + ": Senin - Minggu, 08.00 - 21.00");
     }
 
-    public void beriDiskon(String namaPelanggan, double diskon) {
-        if (diskon > DISKON_MAKSIMAL) {
-            diskon = DISKON_MAKSIMAL;
+    @Override
+    public void beriDiskon(String namaPelanggan, double diskon)
+            throws DiskonTidakValidException {
+        if (diskon < 0 || diskon > DISKON_MAKSIMAL) {
+            throw new DiskonTidakValidException(
+                "Diskon Rp" + diskon + " tidak valid untuk " + namaPelanggan
+                + ". Diskon harus di antara Rp0 - Rp" + DISKON_MAKSIMAL + ".");
         }
         System.out.println(nama + " memberi diskon Rp" + diskon + " kepada " + namaPelanggan);
     }
 
-    public void beriDiskon(String namaPelanggan, double diskon, String alasan) {
+    public void beriDiskon(String namaPelanggan, double diskon, String alasan)
+            throws DiskonTidakValidException {
         beriDiskon(namaPelanggan, diskon);
         System.out.println("Alasan: " + alasan);
     }

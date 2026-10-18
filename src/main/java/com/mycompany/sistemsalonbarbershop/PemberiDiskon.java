@@ -11,5 +11,6 @@ package com.mycompany.sistemsalonbarbershop;
 public interface PemberiDiskon {
     double DISKON_MAKSIMAL = 50000; 
 
-    void beriDiskon(String namaPelanggan, double diskon);
+    void beriDiskon(String namaPelanggan, double diskon)
+            throws DiskonTidakValidException;
 }

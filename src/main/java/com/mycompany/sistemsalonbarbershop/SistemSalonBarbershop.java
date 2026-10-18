@@ -11,34 +11,39 @@ package com.mycompany.sistemsalonbarbershop;
 public class SistemSalonBarbershop {
 
     public static void main(String[] args) {
-        
-        Orang[] daftar = new Orang[4];
-        daftar[0] = new Pelanggan("Arvel", "084521367841");
-        daftar[1] = new Karyawan("Jean", "Potong Rambut Pria");
-        daftar[2] = new KaryawanSenior("Hazella", "Perawatan Rambut");
-        daftar[3] = new Manajer("Bu Rina", "Bandar Lampung");
+     
+        Pelanggan pelanggan1 = new Pelanggan("Arvel", "084521367841");
+        pelanggan1.tampilkanIdentitas();
+        pelanggan1.tampilkanKartuMember(); 
 
-        for (Orang o : daftar) {
-            o.tampilkanIdentitas(); 
+        System.out.println();
 
-            
-            if (o instanceof Pekerja) {
-                Pekerja p = (Pekerja) o;
-                p.lakukanTugas();
-                p.tampilkanJadwal();
-            }
-            System.out.println();
+        Karyawan kapster1 = new Karyawan("Jean", "Potong Rambut Pria");
+
+        Layanan potongRambut = new Layanan("Potong Rambut", 35000, 30);
+        Layanan creambath = new Layanan("Creambath", 45000, 50);
+        kapster1.tambahLayanan(potongRambut);
+        kapster1.tambahLayanan(creambath);
+        kapster1.tampilkanLayanan();
+
+        System.out.println();
+
+        kapster1.melayani(pelanggan1);
+
+        System.out.println();
+
+        Manajer manajer = new Manajer("Bu Rina", "Bandar Lampung");
+        try {
+            manajer.beriDiskon(pelanggan1.getNama(), 20000);
+            manajer.beriDiskon(pelanggan1.getNama(), 70000, "Pelanggan ulang tahun"); // tidak valid
+        } catch (DiskonTidakValidException e) {
+            System.out.println("Gagal memberi diskon: " + e.getMessage());
+        } finally {
+            System.out.println("Proses pemberian diskon selesai.");
         }
 
-        
-        Manajer manajer = (Manajer) daftar[3];
-        manajer.beriDiskon("Arvel", 20000);
-        manajer.beriDiskon("Arvel", 70000, "Pelanggan ulang tahun");
+        System.out.println();
 
-        
-        Layanan potongRambut = new Layanan("Potong Rambut", 35000, 30);
-        Pelanggan pelanggan1 = (Pelanggan) daftar[0];
-        Karyawan kapster1 = (Karyawan) daftar[1];
         Transaksi transaksi1 = new Transaksi(pelanggan1, kapster1, potongRambut);
         transaksi1.cetakStruk();
     }
