@@ -4,11 +4,15 @@
  */
 package com.mycompany.sistemsalonbarbershop;
 
+import java.io.Serializable;
+
 /**
  *
  * @author Lenovo
  */
-public abstract class Orang {
+public abstract class Orang implements Serializable {
+    private static final long serialVersionUID = 1L;
+
     protected String nama;
 
     public Orang(String nama) {
@@ -18,7 +22,7 @@ public abstract class Orang {
     public String getNama() {
         return nama;
     }
-    
+
     public abstract String getPeran();
 
     public void tampilkanIdentitas() {

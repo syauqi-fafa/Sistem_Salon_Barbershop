@@ -4,11 +4,15 @@
  */
 package com.mycompany.sistemsalonbarbershop;
 
+import java.io.Serializable;
+
 /**
  *
  * @author Lenovo
  */
-public class KartuMember {
+public class KartuMember implements Serializable {
+    private static final long serialVersionUID = 1L;
+
     private String nomorKartu;
 
     public KartuMember(String nomorKartu) {
